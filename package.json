@@ -1,0 +1,44 @@
+{
+  "name": "@rozenite/cactus-plugin",
+  "version": "0.1.0",
+  "description": "Rozenite plugin for analyzing Cactus LLM logic and RAG operations",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./src/index.ts",
+  "files": ["dist", "README.md", "src/types.ts", "src/index.ts"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kessenma/rozenite-cactus-plugin.git"
+  },
+  "keywords": ["rozenite", "react-native", "cactus", "llm", "rag", "devtools"],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/kessenma/rozenite-cactus-plugin/issues"
+  },
+  "homepage": "https://github.com/kessenma/rozenite-cactus-plugin#readme",
+  "peerDependencies": {
+    "@rozenite/plugin-bridge": "^1.0.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2",
+    "tsup": "^8.0.1",
+    "@types/react": "~18.3.12",
+    "@types/react-dom": "~18.3.0"
+  },
+  "rozenite": {
+    "plugins": [
+      {
+        "name": "Cactus / RAG",
+        "source": "./dist/panel.js"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx src/panel.tsx --format esm --clean",
+    "dev": "tsup src/index.tsx src/panel.tsx --format esm --watch"
+  }
+}
